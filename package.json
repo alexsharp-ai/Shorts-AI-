@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "name": "short-video-maker-root",
+  "version": "1.0.0",
+  "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev": "PORT_IN_USE=$(lsof -i :4000 -sTCP:LISTEN -t 2>/dev/null); if [ -z $PORT_IN_USE ]; then concurrently -n backend,frontend -c blue,green 'npm run dev:backend' 'npm run dev:frontend'; else echo 'Backend already running (PID ' $PORT_IN_USE ') - starting frontend only'; npm run dev:frontend; fi"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

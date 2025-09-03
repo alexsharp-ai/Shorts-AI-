@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,body,#root { height:100%; }
+body { @apply bg-slate-950 text-slate-100 font-sans antialiased; background:
+  radial-gradient(circle at 20% 20%, rgba(99,102,241,0.12), transparent 60%),
+  radial-gradient(circle at 80% 40%, rgba(168,85,247,0.10), transparent 65%),
+  linear-gradient(to bottom right, #0f172a, #0b1120);
+}
+
+body:before { content:""; position:fixed; inset:0; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='none'/%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Crect x='0' y='0' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E"); mask-image:radial-gradient(circle at center, black, transparent 70%); }
+
+/* Scrollbar */
+* { scrollbar-width: thin; }
+::-webkit-scrollbar { width:10px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+::-webkit-scrollbar-thumb { background: linear-gradient(to bottom,#6366f1,#8b5cf6); border-radius:6px; }
+
+/* Utility layer */
+@layer components {
+  .glass-panel { @apply bg-slate-900/60 backdrop-blur-md border border-white/10 rounded-xl; }
+  .btn { @apply inline-flex items-center gap-2 rounded-md px-3 h-9 text-sm font-medium transition shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-indigo-600 hover:bg-indigo-500 text-white; }
+  .btn-secondary { @apply btn bg-white/10 hover:bg-white/20 text-white; }
+  .btn-outline { @apply btn border border-white/15 hover:bg-white/10 text-white; }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 h-5 text-[11px] font-semibold uppercase tracking-wide; }
+  .badge-default { @apply badge bg-indigo-600 text-white; }
+  .badge-muted { @apply badge bg-white/10 text-slate-300; }
+  .input { @apply w-full h-10 rounded-md bg-white/5 border border-white/10 px-3 text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/60; }
+  .textarea { @apply input h-auto py-2 resize-y; }
+  .sidebar-btn { @apply w-full flex items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition; }
+  .sidebar-btn-active { @apply bg-white/10 shadow-glow; }
+  .sidebar-btn-inactive { @apply hover:bg-white/5; }
+  .section-card { @apply glass-panel p-5; }
+}
